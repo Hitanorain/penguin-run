@@ -159,9 +159,17 @@ body.coinmode #smashTag,body.only-lr #smashTag{display:none}
 #cheer.on{opacity:1;transform:translateX(-50%) translateY(4px)}
 @media (max-width:760px){#cheer{top:calc(env(safe-area-inset-top,0px) + 108px)}}
 @media (max-height:480px){#title h1{font-size:44px}#title{gap:10px;padding-top:16px;padding-bottom:16px}.keys{display:none}#dist b{font-size:24px}#over .card{padding:16px 24px}#over h2{font-size:26px}}
+/* 游戏厅统一返回按钮（各游戏相同）：左上角；标题 / 暂停 / 结算界面显示，正在操作时隐藏 */
+#hallHome{position:fixed;z-index:2147483000;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:inline-flex;align-items:center;gap:6px;height:40px;margin:0;padding:0 14px 0 10px;box-sizing:border-box;border-radius:20px;background:rgba(18,20,36,.62);color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:0 4px 14px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:600 15px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;letter-spacing:.08em;text-decoration:none;white-space:nowrap;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:opacity .25s,transform .1s}
+#hallHome:hover{background:rgba(18,20,36,.8)}
+#hallHome:active{transform:scale(.94)}
+#hallHome svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body.hall-hide #hallHome{opacity:0;visibility:hidden;pointer-events:none}
+body:not(.hall-hide) #dist{visibility:hidden}  /* 暂停 / 结算时左上角让给游戏厅按钮 */
 </style>
 </head>
 <body>
+<a id="hallHome" href="https://hitanorain.github.io/" title="回到游戏厅" aria-label="回到游戏厅"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>游戏厅</span></a>
 <div id="app"></div>
 <div id="hud">
  <div id="dist" class="glass"><b>0<small>m</small></b><span id="bestTxt">最佳 0 m</span></div>
@@ -179,7 +187,6 @@ body.coinmode #smashTag,body.only-lr #smashTag{display:none}
 <div id="bossUI"><div class="bn">炎翼恶龙</div><div class="bh"><b></b></div></div>
 <div id="banner"><b></b><small></small></div>
 <div id="bar">
- <a id="hubBtn" href="https://hitanorain.github.io/" title="回到游戏厅" aria-label="回到游戏厅"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.8 9.6V20h4.4v-5.6h3.6V20h4.4V9.6"/></svg></a><span class="sep"></span>
  <button id="pauseBtn" title="暂停 (P)" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><span class="sep" id="pauseSep"></span>
  <button id="shotBtn" title="截图" aria-label="截图"><svg viewBox="0 0 24 24"><path d="M3.5 8.5h3.2l1.8-2.8h7l1.8 2.8h3.2v10.8h-17z"/><circle cx="12" cy="13.6" r="3.4"/></svg></button>
  <button id="musicBtn" title="音乐开关" aria-label="音乐开关"><svg viewBox="0 0 24 24"><path d="M9 17.5V5.2l10.5-2v12.3"/><circle cx="6.5" cy="17.6" r="2.6"/><circle cx="17" cy="15.6" r="2.6"/><path class="slash" d="M3 3l18 18"/></svg></button>
@@ -261,7 +268,7 @@ import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
-const VERSION='0.15';
+const VERSION='0.15.1';
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 const damp=(a,b,k,dt)=>lerp(a,b,1-Math.exp(-k*dt));
@@ -2103,6 +2110,9 @@ window.__G={G,PL,CRV,step,act,startRun,toTitle,get dist(){return dist},set dist(
   set nextS(v){nextS=v},get nextS(){return nextS},BOSS,DRG,FB,FISH,KEY,items,addItem,addObs,buyFly,startBoss,crash,screenshot,openSettings,
   setMouseFire:v=>mouseFire=v,
   setQuality:k=>{store.set('quality',k);location.reload()}};
+
+// 游戏厅按钮：只在正在跑的时候隐藏（标题、暂停、结算时显示）
+setInterval(()=>document.body.classList.toggle('hall-hide',G.state==='run'||G.state==='intro'),100);
 </script>
 </body>
 </html>
