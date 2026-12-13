@@ -84,6 +84,10 @@ body.ipad.only-lr #pad .pl,body.ipad.only-js #pad .pr{flex:0 0 auto;justify-cont
 body.ipad.pad.running #hint{bottom:calc(env(safe-area-inset-bottom,0px) + 7vh + 130px)}
 /* power-up timer, boss bar, hearts, banner */
 #pbar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 14px;opacity:0;transition:opacity .3s}
+#buffs{position:fixed;left:calc(env(safe-area-inset-left,0px) + 18px);top:calc(env(safe-area-inset-top,0px) + 108px);display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none;z-index:3}
+.bf{display:none;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(52,30,52,.45);font-size:13px;letter-spacing:.08em;white-space:nowrap}.bf.on{display:flex}
+.bf i{width:56px;height:6px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}.bf i b{display:block;height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,#ffe08a,#ffb347)}#bfWet i b{background:linear-gradient(90deg,#bfe6ff,#4aa8ff)}
+body.boss #buffs{display:none}
 #pbar.on{opacity:1}#pbar span{font-size:13px;letter-spacing:.12em;white-space:nowrap}#pbar .trk{width:120px;height:7px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}
 #pbar .trk b{display:block;height:100%;width:100%;border-radius:5px;background:linear-gradient(90deg,#ffe08a,#ffb347)}#pbar.boost .trk b{background:linear-gradient(90deg,#8fe8ff,#4aa8ff)}
 #bossUI{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);width:min(440px,60vw);text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
@@ -180,6 +184,7 @@ body:not(.hall-hide) #dist{visibility:hidden}  /* 暂停 / 结算时左上角让
 </div>
 <div id="speedfx"></div><div id="flash"></div>
 <div id="pbar" class="glass"><span></span><div class="trk"><b></b></div></div>
+<div id="buffs"><div class="bf" id="bfMag">🧲 磁铁<i><b></b></i></div><div class="bf" id="bfShield">🛡️ 泡泡<i><b></b></i></div><div class="bf" id="bfBig">💪 变大<i><b></b></i></div><div class="bf" id="bfWet">💧 淋湿<i><b></b></i></div></div>
 <div id="power">
  <button id="flyBtn" title="飞行模式 (F)" aria-label="飞行模式"><svg viewBox="0 0 24 24"><path d="M12 14C9 8 5.5 6 2.5 6c.5 4.5 3.5 8 9.5 8.5"/><path d="M12 14c3-6 6.5-8 9.5-8-.5 4.5-3.5 8-9.5 8.5"/><path d="M6.5 9.6c1.4.4 2.6 1.2 3.6 2.3M17.5 9.6c-1.4.4-2.6 1.2-3.6 2.3"/></svg><span>飞行</span><em>50</em></button>
  <div id="smashTag">▼ 滑行撞碎<em>1</em></div>
@@ -224,6 +229,11 @@ body:not(.hall-hide) #dist{visibility:hidden}  /* 暂停 / 结算时左上角让
  <p>红白栅栏可以跳过；“冲鸭！”拱门要滑过去；冰块、雪人、木箱只能换道躲开。断桥要及时起跳，高台可以跑上坡道或直接跳上去，跳台会把你弹飞越过断桥。</p>
  <h3>学习短句</h3>
  <p>小企鹅会用简单的中英文短句说出眼前的东西和刚做的动作（“Look! A snowman!”“I can jump!”），飞行时说长一点的句子。路上还会随机遇到挥手的企鹅朋友和企鹅妈妈、睡觉的海豹、跳出水面的小鱼、鲸鱼、小帆船、气球、下大雪和彩虹，小企鹅会跟它们打招呼。摔倒后结算页会列出这一局听到的句子，点一下可以再听。设置里可以调成「多」「少」或「关」；「语音鼓励」选的语言也决定短句用哪种语言。</p>
+ <h3>路上的事件</h3>
+ <p>👾 <b>小怪物</b> 绿色果冻怪、粉色毛球怪、紫色小角怪会摇摇摆摆地走过来。跳起来踩扁它就能得到超能力（还有 3 个金币）：绿色给 🧲 <b>磁铁</b>（8 秒，金币自己飞过来），粉色给 🛡️ <b>泡泡护盾</b>（挡住一次碰撞或落海），紫色让企鹅 💪 <b>变大</b>（6 秒，撞到障碍直接撞碎）。直接撞上会摔倒，滑行会把它撞开但没有奖励。</p>
+ <p>🕳️ <b>小坑</b> 雪坑、泥巴坑、沙坑。踩进去会陷住动不了，按跳跃跳出来（几秒后也会自己爬出来）。可以提前跳过去或者换一条道。</p>
+ <p>🌧️ <b>下雨路段</b> 看到「有雨！」的牌子就要下雨了。红白条纹的雨棚只盖住一条道，而且会换道，跟着雨棚跑就不会淋湿，雨停时奖励 10 个金币；淋透了会打喷嚏、跑慢一点。雨停后白天还可能出现彩虹。</p>
+ <p>小企鹅会用中英文短句告诉你该怎么做（“Jump on it!”“Jump out!”“Go under the roof!”），这些提示即使关掉「学习短句」也会说。</p>
  <h3>道具</h3>
  <p>⚡ <b>蓝色闪电</b> 加速冲刺 5 秒，速度提升到 1.5 倍（不无敌，小心障碍）。<br>✦ <b>金色翅膀</b> 无敌飞行 8 秒，全身金光，不会撞到障碍也不会落海，还会吸走附近三条道的金币。</p>
  <h3>金币能力</h3>
@@ -268,7 +278,7 @@ import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
-const VERSION='0.15.1';
+const VERSION='0.16';
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 const damp=(a,b,k,dt)=>lerp(a,b,1-Math.exp(-k*dt));
@@ -1166,7 +1176,7 @@ function spawnSight(){const e=elevAt(dist);
   const k=ok[Math.random()*ok.length|0],o=SIGHT[k];SG.recent.push(k);if(SG.recent.length>4)SG.recent.shift();
   Object.assign(o,{on:true,t:0,i:0,lastT:-99,byed:false,spT:1});if(o.g){o.s=dist+(o.ahead||90);o.g.visible=true}}
 // a new sight waits for a quiet moment, so its hello is not lost behind a sentence that is still playing
-function updateSights(dt){if(G.state==='run'&&BOSS.phase==='none'&&bossNext()-dist>230&&(SG.t=Math.max(0,SG.t-dt))<=0&&!voBusy()){spawnSight();SG.t=12+Math.random()*8}
+function updateSights(dt){if(G.state==='run'&&BOSS.phase==='none'&&bossNext()-dist>230&&!RAIN.zone&&(SG.t=Math.max(0,SG.t-dt))<=0&&!voBusy()){spawnSight();SG.t=12+Math.random()*8}
   for(const k in SIGHT){const o=SIGHT[k];if(!o.on)continue;o.t+=dt;if(o.weather){if(o.t>o.life)o.on=false;continue}
     if(BOSS.phase!=='none'){sightOff(o);continue}if(o.move)o.s+=G.speed*o.move*dt;const z=dist-o.s;
     if(z>BEHIND+6||o.life&&o.t>o.life){sightOff(o);continue}o.g.position.set(o.x,o.x<-6.5?seaH(o.x,z)*.85:o.g.position.y,z);o.upd(o,dt,z)}
@@ -1343,7 +1353,7 @@ function placeRowCoin(s){const r=R(),lane=R()*3|0;   // lines, arcs to jump for,
   if(r<.55){coinArc(lane,s);return 0}
   if(r<.8){let l=lane,d=l===2?-1:1;for(let i=0;i<12;i++){if(i&&i%4===0){if(l+d<0||l+d>2)d=-d;l+=d}addCoin(LANES[l],.62,s-6+i*1.7)}return 0}
   for(let l=0;l<3;l++)coinLine(l,s-4,5);return 0}
-function placeRow(s){if(COIN)return placeRowCoin(s);if(SUPER)return STYLE==='js'?placeRowJS(s):placeRowLR(s);const d=hardAt(dist),r=R();const lane=R()*3|0;
+function placeRow(s){const ev=eventRow(s);if(ev!=null)return ev;if(COIN)return placeRowCoin(s);if(SUPER)return STYLE==='js'?placeRowJS(s):placeRowLR(s);const d=hardAt(dist),r=R();const lane=R()*3|0;
   if(s>=nextItemS&&s<BOSS.next-260){addItem(R()<.5?'boost':'fly',R()*3|0,s-9);nextItemS=s+350+R()*300}
   if(s>700&&R()<.06)return rowKicker(s);
   if(s>260&&R()<.09)return rowGap(s);
@@ -1355,6 +1365,171 @@ function placeRow(s){if(COIN)return placeRowCoin(s);if(SUPER)return STYLE==='js'
   addObs('gate3',1,s);coinLine(lane,s-4,6,.42);return 0}
 // the stretch before a dragon stays clear
 function spawnAhead(){while(nextS<dist+175&&nextS<bossNext()-150){const ext=placeRow(nextS);const v=speedAt(nextS);nextS+=ext+v*.6+7.5+R()*(16*(1-hardAt(dist))+7)}}
+/* ======================= roadside events (v0.16): cute monsters to stomp, little pits that hold you, rainy stretches with shelters ======================= */
+// monsters: jump on one to squash it and get its power (green jelly = magnet, pink fluff = bubble shield, purple horns = big penguin); running into one knocks you over
+Object.assign(M,{monG:new THREE.MeshStandardMaterial({color:0x78e070,roughness:.2,emissive:0x1f6a1a,emissiveIntensity:.3}),
+ monP:new THREE.MeshStandardMaterial({color:0xff9ccc,roughness:.95,flatShading:true,emissive:0x6a1a40,emissiveIntensity:.22}),
+ monV:new THREE.MeshStandardMaterial({color:0xa27af0,roughness:.45,emissive:0x2e1066,emissiveIntensity:.3}),
+ horn:new THREE.MeshStandardMaterial({color:0xfff0c8,roughness:.5}),mud:new THREE.MeshStandardMaterial({color:0x6a4a2e,roughness:.85}),
+ pitV:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92}),pitW:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.2}),
+ signRain:new THREE.MeshStandardMaterial({map:makeSign('有雨！','#9fd4ff'),roughness:.7})});
+// big eyes with a shine, pink cheeks and a smile, laid on a body that is roughly a sphere of radius R centred at height cy
+function monFace(g,cy,R,ey,s=1){const zs=(x,y)=>Math.sqrt(Math.max(0,R*R-x*x-y*y));
+  for(const sx of[-1,1]){const ex=sx*.16*s,ez=zs(ex,ey)-.03;
+    const w=msh(new THREE.SphereGeometry(.13*s,14,10),M.white,false,false);w.scale.set(1,1.1,.55);w.position.set(ex,cy+ey,ez);g.add(w);
+    const p=msh(new THREE.SphereGeometry(.07*s,10,8),M.pEye,false,false);p.position.set(ex,cy+ey-.01,ez+.055*s);g.add(p);
+    const h=msh(new THREE.SphereGeometry(.024*s,6,4),M.pShine,false,false);h.position.set(ex+.03*s,cy+ey+.04*s,ez+.1*s);g.add(h);
+    const bx=sx*.3*s,by=ey-.13*s,b=msh(new THREE.CircleGeometry(.06*s,12),M.blush,false,false);b.position.set(bx,cy+by,zs(bx,by)+.012);b.rotation.y=Math.asin(clamp(bx/R,-.9,.9));g.add(b)}
+  const my=ey-.17*s,m=msh(new THREE.TorusGeometry(.065*s,.017*s,6,12,Math.PI).rotateZ(Math.PI),M.pEye,false,false);m.position.set(0,cy+my,zs(0,my)+.004);g.add(m);return cy+my}
+function monGroup(){const g=new THREE.Group(),b=new THREE.Group();g.add(b);g.userData.body=b;return[g,b]}
+OB.monJelly={box:null,build(){const[g,b]=monGroup();const geo=new THREE.SphereGeometry(.56,26,18),p=geo.attributes.position;
+  for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k);let y=p.getY(k);if(y<0)y*=.45;else y+=.3*Math.pow(y/.56,5);p.setXYZ(k,x,y+.25,z)}geo.computeVertexNormals();
+  b.add(msh(geo,M.monG));monFace(b,.25,.56,.2,1.1);const sh=msh(new THREE.SphereGeometry(.08,10,8),M.pShine,false,false);sh.scale.set(1,.6,.4);sh.position.set(-.24,.6,.36);g.userData.body.add(sh);return g}};
+OB.monFluff={box:null,build(){const[g,b]=monGroup();const geo=new THREE.IcosahedronGeometry(.5,3),p=geo.attributes.position;
+  for(let k=0;k<p.count;k++){const x=p.getX(k),y=p.getY(k),z=p.getZ(k),w=1+.16*(Math.sin(x*37.1+y*21.7)*Math.sin(z*29.3+x*13.1)*.5+.5);p.setXYZ(k,x*w,y*w,z*w)}   // same position → same push, so the fur has no cracks
+  geo.computeVertexNormals();const f=msh(geo,M.monP);f.position.y=.62;b.add(f);monFace(b,.62,.55,.08,1.05);
+  for(const sx of[-1,1]){const ft=msh(new THREE.SphereGeometry(.13,10,8),M.pOrange);ft.scale.set(1,.55,1.4);ft.position.set(sx*.2,.07,.1);b.add(ft)}
+  for(let i=0;i<3;i++){const t=msh(new THREE.ConeGeometry(.06,.24,6),M.monP);t.position.set((i-1)*.09,1.2,0);t.rotation.z=(1-i)*.45;b.add(t)}return g}};
+OB.monHorn={box:null,build(){const[g,b]=monGroup();const bd=msh(new THREE.CapsuleGeometry(.42,.32,8,18),M.monV);bd.position.y=.6;b.add(bd);
+  const my=monFace(b,.76,.42,.06,1);for(const sx of[-1,1]){const h=msh(new THREE.ConeGeometry(.08,.26,10),M.horn);h.position.set(sx*.21,1.14,0);h.rotation.z=-sx*.35;b.add(h);
+    const fg=msh(new THREE.ConeGeometry(.026,.07,6).rotateX(Math.PI),M.white,false,false);fg.position.set(sx*.045,my-.035,.41);b.add(fg);
+    const ft=msh(new THREE.SphereGeometry(.14,10,8),M.monV);ft.scale.set(1,.55,1.3);ft.position.set(sx*.2,.07,.08);b.add(ft);
+    const ar=msh(new THREE.SphereGeometry(.11,10,8),M.monV);ar.position.set(sx*.46,.55,.05);b.add(ar)}return g}};
+const MON={jelly:{type:'monJelly',buff:'mag',say:'monGreen'},fluff:{type:'monFluff',buff:'shield',say:'monPink'},horn:{type:'monHorn',buff:'big',say:'monPurple'}};
+const BUFF={mag:{t:8,name:'🧲 磁铁：金币自己飞过来'},shield:{t:20,name:'🛡️ 泡泡护盾：能挡住一次碰撞'},big:{t:6,name:'💪 变大：撞到东西就撞碎'}};
+const mons=[];
+function addMon(kind,lane,s){const type=MON[kind].type,g=getObs(type),b=g.userData.body;b.scale.set(1,1,1);b.position.set(0,0,0);b.rotation.set(0,0,0);
+  const m={kind,type,x:LANES[lane],s,g,st:'live',t:0,ph:R()*6,told:false,dir:0};g.position.set(m.x,0,dist-s);mons.push(m);return m}
+function updateMons(dt){for(let i=mons.length-1;i>=0;i--){const m=mons[i];const z=dist-m.s;
+  if(z>BEHIND+2||m.st==='gone'){m.g.visible=false;pools[m.type].push(m.g);mons.splice(i,1);continue}
+  m.t+=dt;const b=m.g.userData.body,t=G.t+m.ph;
+  if(m.st==='live'){if(z>-45&&z<-1.5&&G.state==='run'&&PL.stuck<=0)m.s-=.7*dt;   // waddles toward the penguin once close
+    if(m.kind==='jelly'){const h=Math.abs(Math.sin(t*4.5));b.position.y=h*.16;b.scale.set(1+.1*(1-h),1-.13*(1-h),1+.1*(1-h))}
+    else if(m.kind==='fluff'){b.position.y=Math.abs(Math.sin(t*5.5))*.3;b.rotation.y=Math.sin(t*2)*.4}
+    else{b.rotation.z=Math.sin(t*6)*.14;b.position.y=Math.abs(Math.sin(t*6))*.05;b.rotation.y=Math.sin(t*1.3)*.3}}
+  else if(m.st==='squash'){const k=Math.min(1,m.t/.08);b.position.y=0;b.rotation.set(0,0,0);b.scale.set(1+.6*k,1-.8*k,1+.6*k);
+    if(m.t>.55){m.st='gone';emit(sparks,m.x,.3,z,16,2.5,2.4,.6,1.6);emit(puffs,m.x,.2,z,10,2,1.5,.5,1.6)}}
+  else if(m.st==='knock'){m.s+=G.speed*1.2*dt;m.x+=m.dir*5*dt;b.position.y=Math.max(0,6*m.t-9*m.t*m.t);b.rotation.z-=m.dir*12*dt;if(m.t>.8){m.st='gone';emit(puffs,m.x,.4,dist-m.s,10,2,1.5,.5,1.6)}}
+  m.g.position.set(m.x,0,dist-m.s)}}
+// landing on a monster squashes it (any time the penguin is in the air over it); big penguin squashes it on foot; a slide knocks it away
+function monCollide(){const S=PL.bigS;for(const m of mons){if(m.st!=='live')continue;const z=dist-m.s;if(Math.abs(z)>.5+.3*S||Math.abs(PL.x-m.x)>.5+.3*S)continue;
+    if(PL.fly>0||COIN||PL.y>1.5)continue;
+    if(PL.air&&PL.y>.2){stomp(m,z,true);continue}
+    if(PL.big>0){stomp(m,z,false);continue}
+    if(PL.invT>0)continue;
+    if(PL.slideT>0){knock(m);teach('knock');continue}
+    if(PL.shield>0){popShield();knock(m);continue}
+    crash('mon');return true}return false}
+function stomp(m,z,bounce){m.st='squash';m.t=0;if(bounce){PL.vy=Math.max(PL.vy,JUMP_V*.8);PL.air=true;PL.queueSlide=false}
+  sfx('stomp');G.shake=Math.max(G.shake,.12);emit(sparks,m.x,.8,z,18,3,3,.6,1.8);
+  const bf=MON[m.kind].buff;PL[bf]=BUFF[bf].t;setTimeout(()=>sfx(bf),120);G.coins+=3;updateHUD();hint('踩扁啦！'+BUFF[bf].name,2.4);teach(bf)}
+function knock(m){m.st='knock';m.t=0;m.dir=m.x>PL.x+.05?1:m.x<PL.x-.05?-1:(Math.random()<.5?-1:1);sfx('pop');G.shake=Math.max(G.shake,.1)}
+function popShield(){PL.shield=0;PL.invT=Math.max(PL.invT,1.2);sfx('pop');emit(sparks,PL.x,PL.y+.6,0,26,3.5,2,.6,1.6);teach('pop');hint('泡泡帮你挡住了！',1.6)}
+function freeSmash(o,z){o.box=null;o.g.visible=false;G.shake=.25;sfx('smash');emit(puffs,o.x,.9,z,30,4,4,.8,2.4);emit(sparks,o.x,1,z,18,4,4,.6,1.8)}
+function rowMonster(s,js){const kinds=['jelly','fluff','horn'],n=js?1:R()<.65?1:2,l0=js?1:R()*3|0,lanes=n===1?[l0]:[l0,(l0+1+(R()*2|0))%3];
+  for(const l of lanes)addMon(kinds[R()*3|0],l,s);coinArc(lanes[0],s-1.5);
+  if(!js){const free=[0,1,2].find(l=>!lanes.includes(l));if(free!=null&&R()<.6)coinLine(free,s-4,6)}return 0}
+// pits: a little hole in one lane (snow, mud, sand, or mud under fallen leaves); run into it and you are stuck until you jump out (or wriggle free after a few seconds)
+function pitBuild(kind){const g=new THREE.Group(),mud=kind==='mud'||kind==='leaf';const geo=new THREE.CircleGeometry(1,32).rotateX(-Math.PI/2),p=geo.attributes.position,col=[];
+  const[a,b]=mud?[[.1,.06,.03],[.36,.24,.13]]:kind==='sand'?[[.22,.15,.07],[.7,.55,.33]]:[[.07,.09,.15],[.55,.62,.76]];
+  for(let k=0;k<p.count;k++){const f=Math.pow(Math.hypot(p.getX(k),p.getZ(k)),4);col.push(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f)}
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));const hole=msh(geo,mud?M.pitW:M.pitV,false,true);hole.scale.set(.9,1,1.3);hole.position.y=.03;g.add(hole);
+  const rm=mud?M.mud:kind==='sand'?M.sand:M.snowCap,rim=msh(new THREE.TorusGeometry(1,.17,8,32).rotateX(Math.PI/2),rm,false,true);rim.scale.set(.95,.55,1.35);rim.position.y=.03;g.add(rim);
+  const R=rng(kind.length*7+3);for(let i=0;i<7;i++){const an=R()*6.28,c=msh(new THREE.SphereGeometry(.12+R()*.1,8,6),rm,false,false);c.scale.y=.5;c.position.set(Math.cos(an)*1.06,.04,Math.sin(an)*1.46);g.add(c)}
+  if(kind==='leaf')for(let i=0;i<10;i++){const l=msh(new THREE.PlaneGeometry(.22,.15).rotateX(-Math.PI/2),[M.leafA,M.leafR,M.leafY][i%3],false,false),an=R()*6.28,r=.3+R()*1.1;l.position.set(Math.cos(an)*r*.9,.07,Math.sin(an)*r*1.3);l.rotation.y=R()*6;g.add(l)}
+  return g}
+for(const k of['snow','mud','sand','leaf'])OB['pit_'+k]={box:null,build:()=>pitBuild(k)};
+const pits=[];
+function rowPit(s,js){const kind=['snow','snow','mud','sand','leaf'][MAP.id],say=MAP.id===3?'pitSand':MAP.id>=2?'pitMud':'pit';
+  const n=js?1:R()<.6?1:2,l0=js?1:R()*3|0,lanes=n===1?[l0]:[l0,(l0+1+(R()*2|0))%3];
+  for(const l of lanes){addObs('pit_'+kind,l,s);pits.push({x:LANES[l],s,s0:s-1.3,s1:s+1.3,used:false,told:false,say})}coinArc(lanes[0],s);
+  if(!js){const free=[0,1,2].find(l=>!lanes.includes(l));if(free!=null&&R()<.5)coinLine(free,s-4,5)}return 0}
+function updatePits(dt){if(G.state!=='run'||BOSS.phase!=='none')return;
+  if(PL.stuck>0){PL.stuck-=dt;if(Math.random()<.3)emit(puffs,PL.x+(Math.random()-.5)*.8,.08,.2,1,.8,1.2,.4,1);if(PL.stuck<=0)escapePit();return}
+  if(PL.air||PL.fly>0||PL.big>0||PL.invT>0)return;
+  for(const p of pits)if(!p.used&&Math.abs(PL.x-p.x)<.62&&dist>p.s0+.45&&dist<p.s1-.3){p.used=true;PL.stuck=4.5;PL.pitS=p.s;PL.slideT=0;PL.queueSlide=false;G.speed=Math.min(G.speed,6);
+    sfx('plop');G.shake=.2;emit(puffs,PL.x,.1,0,18,2.4,2,.6,1.8);teach('stuck');hint(TOUCH?'掉进坑里啦！往上滑或按「跳」跳出来！':'掉进坑里啦！按 ↑ 或空格跳出来！',2.8);return}}
+function escapePit(){PL.stuck=0;PL.vy=JUMP_V*1.1;PL.air=true;G.speed=Math.max(G.speed,speedAt(dist)*.55);sfx('jump');emit(puffs,PL.x,.1,0,16,2,2.2,.6,1.6);VO.next=null;VO.act=null;teach('out')}
+// rain: a stretch of 150–220 m where it pours; striped shelters cover one lane at a time and switch lanes now and then. Staying under them keeps the penguin dry
+// (+10 coins at the end); out in the rain it gets wet, and soaked it sneezes and runs a little slower until the rain stops
+const ROOF_L=12;
+function roofGeo(){const parts=[],paint=(geo,fn)=>{geo=geo.toNonIndexed();const p=geo.attributes.position,c=[];
+    for(let k=0;k<p.count;k+=3){const col=fn((p.getX(k)+p.getX(k+1)+p.getX(k+2))/3,(p.getY(k)+p.getY(k+1)+p.getY(k+2))/3);for(let j=0;j<3;j++)c.push(...col)}geo.setAttribute('color',new THREE.Float32BufferAttribute(c,3));parts.push(geo)};
+  const H=3.65,L=ROOF_L,RED=[.86,.25,.22],CRM=[.97,.92,.82],WD=[.48,.32,.22];
+  paint(new THREE.CylinderGeometry(1.2,1.2,L,16,1,true,-Math.PI/2,Math.PI).rotateX(-Math.PI/2).scale(1,.38,1).translate(0,H,0),(x,y)=>Math.floor((Math.atan2(x,(y-H)/.38)+Math.PI/2)/(Math.PI/8))%2?CRM:RED);
+  for(const sx of[-1,1]){paint(new THREE.BoxGeometry(.1,.14,L+.1).translate(sx*1.2,H,0),()=>WD);for(const sz of[-1,1])paint(new THREE.BoxGeometry(.11,H,.11).translate(sx*1.15,H/2,sz*(L/2-.3)),()=>CRM)}
+  return mergeGeometries(parts)}
+const ROOF_G=roofGeo();OB.roof={box:null,build(){const g=new THREE.Group();g.add(msh(ROOF_G,M.vcol2));return g}};
+OB.signRain={box:null,build:()=>signBuild(M.signRain)};for(const v of Object.values(VAR))OB['signRain'+v.suf]={box:null,build(){SPR=true;try{return signBuild(M.signRain)}finally{SPR=false}}};
+const RAIN={k:0,zone:null,nextS:600,roofSay:-99},rains=[],roofs=[];
+function rowRain(s,js){const L=150+R()*70|0,z={s0:s,s1:s+L,told:false,dryTold:false,wetTold:false,maxWet:0,done:false};rains.push(z);addObs('signRain',1,s-40,3.3);
+  let lane=js?1:R()*3|0,a=s-8;const end=s+L+8;
+  while(true){let b=js?end:Math.min(end,a+40+R()*40);if(end-b<30)b=end;const n=Math.ceil((b-a)/ROOF_L);
+    for(let i=0;i<n;i++)addObs('roof',lane,a+(i+.5)*ROOF_L);roofs.push({x:LANES[lane],s0:a,s1:a+n*ROOF_L});coinLine(lane,a+6,Math.min(9,(n*ROOF_L-10)/3|0));
+    if(b>=end)break;lane=(lane+1+(R()*2|0))%3;a=a+n*ROOF_L+9}
+  return L+10}
+const underRoof=(x,s,pad)=>{for(const r of roofs)if(Math.abs(x-r.x)<pad&&s>r.s0&&s<r.s1)return true;return false};
+const RN=900,rainPos=new Float32Array(RN*6),rD=new Float32Array(RN*3);for(let i=0;i<RN;i++){rD[i*3]=(Math.random()-.5)*34;rD[i*3+1]=Math.random()*14;rD[i*3+2]=-Math.random()*58+8}
+const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));
+const rainMat=new THREE.LineBasicMaterial({color:0xd6e4ff,transparent:true,opacity:0,depthWrite:false});
+const rainLines=new THREE.LineSegments(rainGeo,rainMat);rainLines.frustumCulled=false;rainLines.visible=false;scene.add(rainLines);
+function rainAudio(k){if(!AU.ctx)return;if(!AU.rain){const c=AU.ctx,s=c.createBufferSource();s.buffer=AU.noise;s.loop=true;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;const g=c.createGain();g.gain.value=0;s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(AU.sfx);s.start();AU.rain=g;AU.rainV=0}
+  const v=k*.2;if(Math.abs(v-AU.rainV)>.004){AU.rainV=v;AU.rain.gain.setTargetAtTime(v,AU.ctx.currentTime,.15)}}
+function updateRain(dt,scroll){let zone=null;for(const r of rains)if(dist>r.s0-45&&dist<r.s1+4){zone=r;break}RAIN.zone=zone;
+  const inRain=!!zone&&dist>zone.s0-30&&dist<zone.s1;RAIN.k=damp(RAIN.k,inRain?1:0,inRain?1.6:.9,dt);rainAudio(G.state==='paused'||G.state==='title'?0:RAIN.k);
+  rainLines.visible=RAIN.k>.01;
+  if(rainLines.visible){rainMat.opacity=.65*RAIN.k;const lean=.009*scroll;
+    for(let i=0;i<RN;i++){let x=rD[i*3],y=rD[i*3+1]-17*dt,z=rD[i*3+2]+scroll*dt;
+      if(y<0){if(Math.abs(x)<4.5&&z>-26&&z<2&&Math.random()<.25&&!underRoof(x,dist-z,1.25))emit(puffs,x,.03,z,1,.5,.7,.22,.5);y+=14;x=(Math.random()-.5)*34;z=-Math.random()*58+8}
+      if(z>8){z-=58;x=(Math.random()-.5)*34}
+      rD[i*3]=x;rD[i*3+1]=y;rD[i*3+2]=z;const hid=y<4&&underRoof(x,dist-z,1.25),j=i*6;   // no rain under the shelters
+      rainPos[j]=rainPos[j+3]=x;rainPos[j+1]=hid?-80:y;rainPos[j+4]=hid?-80:y-.7;rainPos[j+2]=z;rainPos[j+5]=z+lean*.7}
+    rainGeo.attributes.position.needsUpdate=true}
+  if(G.state!=='run'||!zone||BOSS.phase!=='none')return;
+  if(!zone.told&&dist>zone.s0-42){zone.told=true;sfx('thunder');teach('rainStart');VO.next={k:'roof',t:G.t};hint('下雨啦！躲到红白条纹的雨棚下面！',3)}
+  if(dist>zone.s0&&dist<zone.s1){const cov=PL.fly>0||underRoof(PL.x,dist,1);if(cov&&VO.next&&VO.next.k==='roof'){VO.next.k='dry';zone.dryTold=true}   // already under a roof: say so instead
+    if(cov){PL.wet=Math.max(0,PL.wet-dt*.12);if(!zone.dryTold&&!VO.next&&teach('dry',true))zone.dryTold=true}
+    else{PL.wet=Math.min(1,PL.wet+dt/2.4);if(Math.random()<.5)emit(puffs,PL.x+(Math.random()-.5)*.5,PL.y+1.1,.1,1,.3,.2,.3,.45);
+      if(G.t-RAIN.roofSay>5&&PL.wet>.15&&!VO.next&&teach('roof',true))RAIN.roofSay=G.t}
+    zone.maxWet=Math.max(zone.maxWet,PL.wet);
+    if(PL.wet>=.5&&!zone.wetTold){zone.wetTold=true;teach('wet')}
+    if(PL.wet>=1&&!PL.soaked){PL.soaked=true;sfx('sneeze');teach('sneeze');hint('淋成落汤鸡啦，跑得慢一点',2.2)}}
+  else if(dist>=zone.s1&&!zone.done){zone.done=true;const dry=zone.maxWet<.5;PL.soaked=false;teach('rainStop');VO.next={k:dry?'dryWin':'shake',t:G.t};
+    if(dry){G.coins+=10;updateHUD();sfx('fly');emit(sparks,PL.x,PL.y+.8,0,30,3,3,.7,1.8);hint('一点都没淋湿！+10 金币',2.4)}else{emit(puffs,PL.x,PL.y+.6,0,30,3,2,.5,1.2);hint('雨停啦，抖一抖',1.8)}
+    const rb=SIGHT.rainbow;if(onMap(rb.map)&&elevAt(dist)>12&&!rb.on){Object.assign(rb,{on:true,t:0,i:0,lastT:-99,byed:false,spT:1});SG.recent.push('rainbow')}}}   // after the rain, a rainbow
+// a grey, dim sky while it rains (applied on top of the palette)
+const _rc=new THREE.Color();
+function rainGrade(){const k=RAIN.k;if(k<.005)return;for(const c of['zen','hor','fog','ct','cs','gnd']){const p=PAL[c],l=(p.r+p.g+p.b)/3;p.lerp(_rc.setRGB(l*.85,l*.9,l),.55*k)}
+  PAL.sun.lerp(_rc.setRGB(.7,.75,.85),.4*k);PAL.li*=1-.5*k;PAL.hi*=1-.12*k;PAL.exp*=1-.1*k}
+// which special row comes next: rain by distance (not in the canyon), then monsters and pits by chance (never in coin mode or the left/right-only mode)
+function eventRow(s){const lr=SUPER&&STYLE==='lr',js=SUPER&&STYLE==='js';
+  if(s>=RAIN.nextS&&MAP.id!==1&&bossNext()-s>420){const L=rowRain(s,js);RAIN.nextS=s+L+500+R()*600;return L}
+  if(COIN||lr)return null;
+  if(s>150&&R()<.09)return rowMonster(s,js);
+  if(s>250&&R()<.06)return rowPit(s,js);
+  return null}
+function clearEvents(){for(const m of mons){m.g.visible=false;pools[m.type].push(m.g)}mons.length=0;pits.length=rains.length=roofs.length=0;
+  Object.assign(RAIN,{k:0,zone:null,nextS:450+Math.random()*350,roofSay:-99});rainLines.visible=false}
+// buffs: timers, the bubble / magnet / big penguin, coins pulled in by the magnet, the wet meter; the HUD chips under the distance
+const bubble=new THREE.Mesh(new THREE.SphereGeometry(.95,28,18),new THREE.MeshStandardMaterial({color:0xffc8ec,emissive:0xff7ac8,emissiveIntensity:.18,transparent:true,opacity:.26,roughness:.05,envMapIntensity:2,depthWrite:false}));
+bubble.position.y=.62;bubble.visible=false;PG.root.add(bubble);
+const magnet=new THREE.Group();{const red=new THREE.MeshStandardMaterial({color:0xe23b3b,roughness:.4,emissive:0x5a0a0a,emissiveIntensity:.3});magnet.add(new THREE.Mesh(new THREE.TorusGeometry(.17,.06,10,20,Math.PI).rotateZ(Math.PI),red));
+  for(const sx of[-1,1]){const tip=new THREE.Mesh(new THREE.CylinderGeometry(.062,.062,.1,10),M.white);tip.position.set(sx*.17,.05,0);magnet.add(tip)}magnet.visible=false;PG.root.add(magnet)}
+const BF_T={mag:8,shield:20,big:6,wet:1};let bfEl=null;
+function updateBuffs(dt){const fight=BOSS.phase!=='none'&&BOSS.phase!=='warn',run=G.state==='run';if(fight){PL.mag=PL.big=PL.shield=PL.wet=0;PL.soaked=false}
+  if(run)for(const k of['mag','big','shield'])if(PL[k]>0){PL[k]=Math.max(0,PL[k]-dt);if(PL[k]===0&&k==='big'){PL.invT=Math.max(PL.invT,.8);VO.next={k:'small',t:G.t}}}
+  if(!RAIN.zone||dist>RAIN.zone.s1)PL.wet=Math.max(0,PL.wet-dt*.4);
+  PL.bigS=damp(PL.bigS,PL.big>0?1.55:1,6,dt);
+  bubble.visible=PL.shield>0&&PG.root.visible;if(bubble.visible){const w=1+Math.sin(G.t*5)*.04;bubble.scale.set(w,2-w,w);bubble.material.opacity=PL.shield<3&&Math.floor(G.t*6)%2?.08:.26}
+  magnet.visible=PL.mag>0;if(magnet.visible){magnet.position.y=1.62+Math.sin(G.t*4)*.06;magnet.rotation.y=G.t*3}
+  if(PL.mag>0&&run){const f=Math.min(1,dt*7);for(const c of coins){if(c.got)continue;const z=dist-c.s;if(z>-14&&z<1.5){c.x+=(PL.x-c.x)*f;c.y+=(PL.y+.6-c.y)*f}}}
+  if(PL.stuck>0&&run){PG.body.rotation.z=Math.sin(G.t*14)*.22;PG.flL.rotation.z=1.3+Math.sin(G.t*22)*.5;PG.flR.rotation.z=-PG.flL.rotation.z}   // wriggling in the pit
+  else if(PL.soaked&&run)PG.body.rotation.z+=Math.sin(G.t*45)*.05;   // shivering
+  if(!bfEl)bfEl={mag:$('bfMag'),shield:$('bfShield'),big:$('bfBig'),wet:$('bfWet')};
+  for(const k in bfEl){const v=k==='wet'?PL.wet:PL[k],on=v>.01&&G.state!=='title'&&G.state!=='dead',el=bfEl[k];if(on!==el._on){el._on=on;el.classList.toggle('on',on)}
+    if(on){const w=Math.round(v/BF_T[k]*100);if(w!==el._w){el._w=w;el.lastChild.firstChild.style.width=w+'%'}}}}
+function updateEvents(dt,scroll){updateMons(dt);updatePits(dt);updateRain(dt,scroll);updateBuffs(dt)}
 
 /* ======================= particles ======================= */
 // 3x the flakes: the light everyday snow uses a third of them, a snowfall sight (uK → 1) shows all of them, a bit bigger
@@ -1556,6 +1731,14 @@ function noise(t,dur,f0,f1,vol,type='bandpass',q=1.2){const c=AU.ctx,s=c.createB
   const g=c.createGain();env(g,t,.01,vol,dur);s.connect(bf);bf.connect(g);g.connect(AU.sfx);s.start(t,Math.random());s.stop(t+dur+.05)}
 let coinCombo=0,coinT=0;
 function sfx(k){if(!AU.ctx||!AU.sfxOn)return;const t=AU.ctx.currentTime;
+  if(k==='stomp'){tone(200,t,.12,'square',.08,null,90);tone(420,t+.04,.28,'triangle',.16,null,980);noise(t,.15,900,300,.25,'lowpass');return}
+  if(k==='mag'){[659,880,1175].forEach((f,i)=>tone(f,t+i*.07,.25,'sine',.12,null,f*1.02));tone(220,t,.5,'sawtooth',.03,null,440);return}
+  if(k==='shield'){[784,1047,1319,1568].forEach((f,i)=>tone(f,t+i*.05,.4,'sine',.09));noise(t,.4,3000,6000,.06,'highpass');return}
+  if(k==='big'){[196,262,330,392].forEach((f,i)=>tone(f,t+i*.08,.35,'square',.07,null,f*1.01));tone(98,t,.6,'sine',.25,null,196);return}
+  if(k==='pop'){noise(t,.12,4500,1500,.35);tone(1400,t,.09,'sine',.12,null,500);return}
+  if(k==='plop'){tone(260,t,.25,'sine',.28,null,70);noise(t,.35,800,150,.35,'lowpass',.8);return}
+  if(k==='sneeze'){noise(t,.12,600,1400,.12,'bandpass',2);noise(t+.18,.3,2400,700,.35,'bandpass',1.4);tone(520,t+.18,.15,'triangle',.08,null,300);return}
+  if(k==='thunder'){noise(t,1.8,260,50,.4,'lowpass',.7);noise(t+.15,1.2,120,40,.3,'lowpass',.7);return}
   if(k==='boost'){noise(t,.6,300,4000,.35);[523,784,1047].forEach((f,i)=>tone(f,t+i*.05,.3,'sawtooth',.06,null,f*1.5));return}
   if(k==='fly'){[784,988,1175,1568,1976].forEach((f,i)=>tone(f,t+i*.06,.5,'triangle',.1));noise(t,.8,2000,6000,.12,'highpass');return}
   if(k==='roar'){noise(t,1.1,500,120,.55,'lowpass',2);tone(110,t,1.0,'sawtooth',.18,null,55);tone(82,t+.05,1.0,'square',.08,null,41);return}
@@ -1726,9 +1909,33 @@ const LEARN={
   leavesFall:[['树叶飘下来了。','Leaves are falling.'],['红色和黄色的树叶！','Red and yellow leaves!']],
   leaves:[['树叶是红色的。','The leaves are red.'],['树叶是黄色的。','The leaves are yellow.'],['我喜欢秋天的树叶！','I like fall leaves!']],
   autumn:[['秋天来了！','It is fall!'],['风凉凉的。','The wind is cool.']],
-  river:[['看，小河！','Look at the river!'],['河的那边有大树。','Trees across the river.']]};
+  river:[['看，小河！','Look at the river!'],['河的那边有大树。','Trees across the river.']],
+  // v0.16 路上的事件：小怪物（踩扁得超能力）、小坑（跳出来）、下雨（躲到雨棚下面）
+  monGreen:[['绿色的小怪物！跳上去踩它！','Green monster! Jump on it!'],['踩绿色的小怪物！','Stomp the green monster!']],
+  monPink:[['粉色的小怪物！跳上去踩它！','Pink monster! Jump on it!'],['踩粉色的小怪物！','Stomp the pink monster!']],
+  monPurple:[['紫色的小怪物！跳上去踩它！','Purple monster! Jump on it!'],['踩紫色的小怪物！','Stomp the purple monster!']],
+  mag:[['我有一块磁铁！','I have a magnet!'],['金币，快过来！','Coins, come to me!']],
+  shield:[['我有一个泡泡！','I have a bubble!'],['泡泡保护我！','The bubble keeps me safe.']],
+  big:[['我变大啦！','I am big!'],['我又大又强壮！','I am big and strong!']],
+  small:[['我又变小了。','I am small again.']],
+  pop:[['啪！泡泡破了！','Pop! The bubble is gone!']],
+  knock:[['要跳到它头上哦！','Jump on its head!']],
+  pit:[['小坑！跳过去！','A hole! Jump over!'],['小心小坑！','Watch out! A hole!']],
+  pitMud:[['泥巴坑！跳过去！','Mud! Jump over!'],['泥巴好脏！跳过去！','Yucky mud! Jump over!']],
+  pitSand:[['沙坑！跳过去！','A sand hole! Jump over!']],
+  stuck:[['哎呀，掉进坑里了！快跳！','Oh no! I am stuck! Jump!'],['我出不来了！跳出来！','I can not get out! Jump!']],
+  stuckJump:[['跳！跳出来！','Jump! Jump out!'],['用力跳！','Jump! Jump high!']],
+  out:[['我出来啦！','I am out!'],['耶！我做到了！','Yay! I did it!']],
+  rainStart:[['下雨啦！','It is raining!'],['滴答滴答，下雨了！','Drip, drop! Rain!']],
+  roof:[['躲到屋顶下面！','Go under the roof!'],['快找屋顶！','Find the roof!']],
+  dry:[['我在屋顶下面。','I am under the roof.'],['我没有淋湿！','I am dry!']],
+  wet:[['哎呀，我淋湿了！','Oh no! I am wet!']],
+  sneeze:[['阿嚏！好冷！','Achoo! I am cold!']],
+  rainStop:[['雨停了！','The rain stops!'],['没有雨了！','No more rain!']],
+  dryWin:[['我一点也没湿，真棒！','I am dry! Yay!']],
+  shake:[['抖一抖，把水甩掉！','Shake, shake, shake!']]};
 const LEARN_OB={sandcastle:'sandcastle',umbrella:'umbrella',pumpkins:'pumpkin',hay:'hay',fenceU:'fence',cratesU:'crates',gate1U:'gate',gate3U:'gate',platU:'plat',platRU:'plat',kickerU:'kicker',fenceA:'fence',cratesA:'crates',gate1A:'gate',gate3A:'gate',platA:'plat',platRA:'plat',kickerA:'kicker',stump:'stump',planter:'flowers',cratesS:'crates',fenceS:'fence',gate1S:'gate',gate3S:'gate',platS:'plat',platRS:'plat',kickerS:'kicker',snowman:'snowman',ice:'ice',crates:'crates',fence:'fence',gate1:'gate',gate3:'gate',plat:'plat',platR:'plat',kicker:'kicker'};
-const LEARN_CD={star:60,fireworks:20,aurora:45,jump:25,slide:25,left:25,right:25,coin:40,fly:3,thanks:3,sun:90,morning:90,evening:90,night:90,cold:120,hungry:1e4,tired:1e4,brave:1e4};   // seconds before the same topic again (default 30)
+const LEARN_CD={monGreen:10,monPink:10,monPurple:10,pit:10,pitMud:10,pitSand:10,star:60,fireworks:20,aurora:45,jump:25,slide:25,left:25,right:25,coin:40,fly:3,thanks:3,sun:90,morning:90,evening:90,night:90,cold:120,hungry:1e4,tired:1e4,brave:1e4};   // seconds before the same topic again (default 30)
 const LEARN_IDLE=['sea','birds','trees','snow','iceberg','me','facts'],LEARN_IDLE_ICE=['aurora','moon','crystal','wall','snow','me','facts'],LEARN_IDLE_BEACH=['sand','palm','sea','summer','shell','birds','me'],LEARN_IDLE_AUTUMN=['leaves','autumn','river','trees','birds','me','facts'],LEARN_IDLE_SPRING=['blossom','grass','lake','spring','birds','me','facts'],LEARN_GAP={more:8,less:18};
 let LEARN_LV=store.get('learn','more');if(!LEARN_GAP[LEARN_LV])LEARN_LV=LEARN_LV==='off'?'off':'more';
 function pickVoices(){const vs=speechSynthesis.getVoices(),best=re=>{const c=vs.filter(v=>re.test(v.lang.replace('_','-')));
@@ -1756,16 +1963,30 @@ function voTrim(b){return b._trim??=(()=>{const x=b.getChannelData(0),r=b.sample
 const voBusy=()=>VO.loading||(AU.ctx&&AU.ctx.currentTime<VO.until)||VO.ok&&(speechSynthesis.speaking||speechSynthesis.pending);
 // pri 3: settings preview (plays even while paused) · 2: cuts in (start, boss, game over) · 1: skipped while still talking · 0: also needs a quiet gap (combo, jumps)
 function cheer(k,vars,pri=1){if(VO.mode==='off'||pri<3&&(G.state==='paused'||G.state==='title'))return;const now=G.t;
-  if(pri<2&&(voBusy()||now-(VO.lastK[k]??-99)<10||(pri<1&&now-VO.last<6)))return;VO.last=VO.lastK[k]=now;
+  if(pri<2&&(voBusy()||now-(VO.lastK[k]??-99)<10||(pri<1&&now-VO.last<6)))return;VO.last=VO.lastK[k]=now;VO.pri=pri;
   const ls=LINES[k],p=ls[Math.random()*ls.length|0];voLine(fill(p[0],vars),fill(p[1],vars))}
 // show the subtitle and speak one [中文, English] pair in the chosen language(s); learn = a learning sentence (bigger English subtitle)
 function voLine(zh,en,learn){const c=$('cheer');c.classList.toggle('learn',!!learn);c.firstChild.textContent=VO.mode==='zh'?zh:en;c.lastChild.textContent=VO.mode==='both'?zh:'';c.classList.add('on');VO.cheerT=VO.mode==='both'?4:2.6;
   voCut();speak(VO.mode==='zh'?[['zh',zh]]:VO.mode==='en'?[['en',en]]:[['en',en],['zh',zh]])}
 // learning sentences: each topic cycles through its lines (across runs too), and every line heard this run goes into the review list on the game-over card
 function learnSay(k){const ls=LEARN[k],i=VO.li[k]=((VO.li[k]??Math.random()*ls.length|0)+1)%ls.length,[zh,en]=ls[i];
-  VO.last=VO.lastL=VO.lastK['L:'+k]=G.t;if(!VO.heard.some(p=>p[1]===en))VO.heard.push([zh,en]);voLine(zh,en,true)}
+  VO.last=VO.lastL=VO.lastK['L:'+k]=G.t;VO.pri=0;if(!VO.heard.some(p=>p[1]===en))VO.heard.push([zh,en]);voLine(zh,en,true)}
 // picks what to say: flight lines while flying; otherwise, once the gap has passed, what the child just did > what is coming up ahead > dolphins / cabins > coins > time of day > idle chat
-function learnTick(){if(VO.mode==='off'||LEARN_LV==='off'||BOSS.phase!=='none'||voBusy())return;const t=G.t;if(t-VO.last<2.5)return;
+// v0.16 events: their lines play whenever the voice is on (even with 学习短句 off), because they tell the child what to do.
+// teach() cuts in for what just happened (pri 2); soft = only when quiet. Monsters and pits ahead are named once each, early enough to act on,
+// cutting into idle chat but not into other event lines; VO.next is a follow-up line said as soon as it is quiet
+function teach(k,soft){if(VO.mode==='off'||BOSS.phase!=='none'||G.state!=='run')return false;if(soft&&voBusy())return false;learnSay(k);VO.pri=soft?1:2;return true}
+function eventTalk(){const t=G.t,busy=voBusy();
+  if(PL.stuck>0){if(!busy&&t-VO.last>.5)teach('stuckJump',true);return true}
+  if(VO.next){if(t-VO.next.t>9)VO.next=null;else if(!busy){if(t-VO.last>.3){const k=VO.next.k;VO.next=null;teach(k,true)}return true}}
+  if(busy&&VO.pri>=1)return false;
+  const okE=k=>t-(VO.lastK['L:'+k]??-99)>=(LEARN_CD[k]??30);
+  for(const m of mons)if(m.st==='live'&&!m.told){const z=dist-m.s;if(z>-78&&z<-20){m.told=true;if(!G.told.mon){G.told.mon=1;hint('跳起来踩小怪物，会得到超能力！',2.8)}
+    const k=MON[m.kind].say;if(okE(k)){learnSay(k);VO.pri=1;return true}}}
+  for(const p of pits)if(!p.told){const z=dist-p.s0;if(z>-75&&z<-18){p.told=true;if(!G.told.pit){G.told.pit=1;hint('前面有小坑，跳过去或者换一条路！',2.6)}
+    if(okE(p.say)){learnSay(p.say);VO.pri=1;return true}}}
+  return false}
+function learnTick(){if(VO.mode==='off'||BOSS.phase!=='none')return;if(eventTalk())return;if(LEARN_LV==='off'||voBusy())return;const t=G.t;if(t-VO.last<2.5)return;
   const ok=k=>t-(VO.lastK['L:'+k]??-99)>=(LEARN_CD[k]??30);
   // sights come first (they were made to be talked about). Order: bye-bye as the friends go past (short window) > a weather sight's first line >
   // hello while 9–85 m ahead and a second line right after > a weather sight's later lines. While a sight's first line is still to come,
@@ -1816,13 +2037,13 @@ function setAudio(k,on){AU[k==='music'?'music':'sfxOn']=on;store.set(k,on);if(AU
 
 /* ======================= game state ======================= */
 const G={state:'title',speed:0,coins:0,best:store.get('best',{d:0,c:0}),t:0,introT:0,deadT:0,shake:0,cause:'',pausedBySet:false};
-const PL={lane:1,x:0,y:0,vy:0,air:false,slideT:0,queueSlide:false,lean:0,ph:0,crashSpin:0,onKick:false,boost:0,fly:0,invT:0};
+const PL={lane:1,x:0,y:0,vy:0,air:false,slideT:0,queueSlide:false,lean:0,ph:0,crashSpin:0,onKick:false,boost:0,fly:0,invT:0,mag:0,shield:0,big:0,bigS:1,stuck:0,pitS:0,wet:0,soaked:false};
 const SLIDE_TIME=.72,JUMP_V=10.4,GRAV=30,LAUNCH_V=11.5,FLY_Y=3.7,BOOST_T=5.5,FLY_T=8;
 const SMASH_COST=1,FLY_COST=50;   // coin abilities: belly-slide through an obstacle / buy a golden-wing flight
-function resetRun(){clearObs();coins.length=0;holes.length=plats.length=kickers.length=0;dist=0;nextS=60;nextItemS=320;R=rng((Date.now()^0x5bd1e995)>>>0);G.coins=0;G.speed=0;G.shake=0;G.told={};
+function resetRun(){clearObs();clearEvents();coins.length=0;holes.length=plats.length=kickers.length=0;dist=0;nextS=60;nextItemS=320;R=rng((Date.now()^0x5bd1e995)>>>0);G.coins=0;G.speed=0;G.shake=0;G.told={};
   for(const it of items)it.got=true;updateItems();clearBoss();Object.assign(MAP,{sw:null,nextS:2000,hello:null});$('flash').classList.remove('on');prints.length=0;FWQ.length=0;
   Object.assign(CRV,{k:0,segK:0,segEnd:200,head:0});BEND.value=0;
-  Object.assign(PL,{lane:1,x:0,y:0,vy:0,air:false,slideT:0,queueSlide:false,lean:0,crashSpin:0,onKick:false,boost:0,fly:0,invT:0});PG.stars.visible=false;PG.root.visible=true;PG.root.rotation.set(0,0,0);PG.root.scale.setScalar(1);
+  Object.assign(PL,{lane:1,x:0,y:0,vy:0,air:false,slideT:0,queueSlide:false,lean:0,crashSpin:0,onKick:false,boost:0,fly:0,invT:0,mag:0,shield:0,big:0,bigS:1,stuck:0,pitS:0,wet:0,soaked:false});PG.stars.visible=false;PG.root.visible=true;PG.root.rotation.set(0,0,0);PG.root.scale.setScalar(1);
   for(const d of dolphins){d.on=false;d.m.visible=false}sightsReset();updateHUD(true)}
 function startRun(){initAudio();if(G.state!=='title')newBag();resetRun();G.state='intro';G.introT=0;sfx('start');voReset();cheer('start',null,2);$('title').classList.add('hide');$('over').classList.add('hide');$('hud').classList.add('on');document.body.classList.add('running');
   if(COIN)hint('随便跑，把金币都吃掉吧！',3.5);
@@ -1833,7 +2054,7 @@ function crash(cause){G.state='dead';G.deadT=0;G.cause=cause;PL.boost=0;
   else if(cause==='boss'){sfx('crash');G.shake=.6;PG.stars.visible=true}
   else{G.shake=.6;G.speed=-4.5;sfx('crash');PG.stars.visible=true;emit(puffs,PL.x,.6+PL.y,0,26,3.5,4,.9,2.2)}   // bounce back off the obstacle
   const d=Math.floor(dist),rec=d>G.best.d;if(rec)G.best={d,c:G.coins};store.set('best',G.best);
-  $('overTitle').textContent=cause==='water'?'扑通！掉进海里了':cause==='boss'?'被恶龙打败了':'摔倒啦';
+  $('overTitle').textContent=cause==='water'?'扑通！掉进海里了':cause==='boss'?'被恶龙打败了':cause==='mon'?'被小怪物撞倒啦':'摔倒啦';
   cheer(cause==='boss'?'overBoss':rec&&d>50?'overRec':'over',null,2);$('oDist').textContent=d+' m';$('oCoins').textContent=G.coins;$('oBest').textContent=G.best.d+' m';$('newRec').style.display=rec&&d>50?'block':'none';showLearned()}
 function toTitle(){voStop();G.state='title';resetRun();newBag();$('over').classList.add('hide');$('pause').classList.add('hide');$('hud').classList.remove('on');$('title').classList.remove('hide');document.body.classList.remove('running');showBest()}
 function showBest(){$('best').textContent=G.best.d?`最佳纪录 ${G.best.d} m · 金币 ${G.best.c}`:''}
@@ -1844,6 +2065,7 @@ function banner(t,s){const b=$('banner');b.querySelector('b').textContent=t;b.qu
 // input — discrete actions while running, held keys / drag while fighting the dragon
 function act(a){if(G.state!=='run'&&G.state!=='intro')return;if(BOSS.phase!=='none'&&BOSS.phase!=='warn')return;
   if(SUPER&&(STYLE==='lr')!==(a==='left'||a==='right'))return;   // super-easy: ignore the moves this style doesn't use
+  if(PL.stuck>0){if(a==='jump')escapePit();return}   // stuck in a pit: only a jump gets you out
   if(a==='left'||a==='right'){const n=clamp(PL.lane+(a==='left'?-1:1),0,2);if(n!==PL.lane){PL.lane=n;sfx('lane');VO.act={k:a,t:G.t}}}
   else if(a==='jump'){if(!PL.air&&PL.fly<=0){VO.act={k:'jump',t:G.t};PL.vy=PL.onKick?LAUNCH_V+1:JUMP_V;PL.air=true;PL.slideT=0;sfx(PL.onKick?'launch':'jump');emit(puffs,PL.x,PL.y+.1,0,8,1.5,1.2,.5,1.4)}}
   else if(a==='slide'){if(PL.fly>0)return;if(PL.air){PL.vy=Math.min(PL.vy,-22);PL.queueSlide=true}else if(PL.slideT<=0){PL.slideT=SLIDE_TIME;sfx('slide');VO.act={k:'slide',t:G.t}}}}
@@ -1953,6 +2175,7 @@ function updateHUD(force){const d=Math.floor(dist);if(d!==hudD||force){hudD=d;$(
 
 /* ======================= update ======================= */
 function updateVertical(dt){const gr=groundAt(PL.x,dist);
+  if(PL.stuck>0){PL.air=false;PL.vy=0;PL.y=damp(PL.y,-.5,9,dt);return}   // sunk to the belly in a pit
   if(PL.fly>0){PL.air=true;PL.vy=0;PL.onKick=false;PL.slideT=0;PL.y=damp(PL.y,FLY_Y,5,dt);return}   // golden-wing flight hovers above everything
   if(!PL.air){
     if(gr.hole||gr.h<PL.y-.06){PL.air=true;PL.vy=PL.onKick?LAUNCH_V:0;if(PL.onKick){sfx('launch');cheer('launch',null,0);emit(puffs,PL.x,PL.y,0,14,2.5,2,.6,1.8);PL.slideT=0}}   // ran off a ledge, or off the kicker lip
@@ -1960,10 +2183,12 @@ function updateVertical(dt){const gr=groundAt(PL.x,dist);
     PL.onKick=gr.kick}
   if(PL.air){PL.vy-=GRAV*dt;PL.y+=PL.vy*dt;
     if(!gr.hole&&PL.y<=gr.h&&PL.vy<=0){PL.y=gr.h;PL.air=false;PL.vy=0;sfx('land');emit(puffs,PL.x,PL.y+.05,.1,8,2,1.2,.5,1.6);emitRing(puffs,PL.x,PL.y+.08,.1,14,3.4,.42,1.5);if(PL.queueSlide){PL.queueSlide=false;PL.slideT=SLIDE_TIME;sfx('slide')}}
-    else if(gr.hole&&PL.y<SEA_Y+.55&&G.state==='run'){if(PL.invT>0||COIN)PL.vy=12;else crash('water')}}}
+    else if(gr.hole&&PL.y<SEA_Y+.55&&G.state==='run'){if(PL.invT>0||COIN)PL.vy=12;else if(PL.shield>0){popShield();PL.vy=12}else crash('water')}}}
 // golden flight only ends once the next stretch of track is safe to land on
 function landingClear(){const reach=G.speed*.6+4;for(const h of holes)if(h.s1>dist-1&&h.s0<dist+reach)return false;
-  for(const o of obstacles){if(!o.box)continue;const ds=o.s+(o.box.oz||0)-dist;if(ds>-2-o.box.d/2&&ds<reach+o.box.d/2&&Math.abs(o.x-LANES[PL.lane])<o.box.w/2+.5)return false}return true}
+  for(const o of obstacles){if(!o.box)continue;const ds=o.s+(o.box.oz||0)-dist;if(ds>-2-o.box.d/2&&ds<reach+o.box.d/2&&Math.abs(o.x-LANES[PL.lane])<o.box.w/2+.5)return false}
+  for(const m of mons)if(m.st==='live'&&m.s-dist>-1.5&&m.s-dist<reach&&Math.abs(m.x-LANES[PL.lane])<1.2)return false;
+  for(const p of pits)if(p.s1>dist-1&&p.s0-dist<reach&&Math.abs(p.x-LANES[PL.lane])<1.2)return false;return true}
 const GOLD=new THREE.Color(1,.68,.2);
 function updatePowerups(dt){if(PL.boost>0)PL.boost=Math.max(0,PL.boost-dt);
   if(PL.fly>0){PL.fly-=dt;if(PL.fly<=0){if(landingClear())PL.invT=1.1;else PL.fly=.15}}else if(PL.invT>0)PL.invT=Math.max(0,PL.invT-dt);
@@ -1978,7 +2203,7 @@ function updatePlayer(dt){const t=G.t,B=PG.body,bossFly=bossFlying()||(G.cause==
     PG.flL.rotation.z=1.1+Math.sin(t*20)*.4;PG.flR.rotation.z=-PG.flL.rotation.z;PG.flL.rotation.x=PG.flR.rotation.x=0;PG.head.rotation.x=damp(PG.head.rotation.x,-.35,8,dt);PG.ftL.visible=PG.ftR.visible=true;
     PG.root.visible=dead?BOSS.py>SEA_Y-.8:!(BOSS.inv>0&&Math.floor(t*14)%2);
     if(dead)PG.stars.children.forEach((st,i)=>{const a=i/4*6.28+t*3;st.position.set(Math.cos(a)*.32,Math.sin(t*5+i)*.04,Math.sin(a)*.32)});return}
-  if(G.state!=='dead'){PG.root.visible=true;PG.root.scale.setScalar(1)}   // undo the fight's hit-blink / side-view scale
+  if(G.state!=='dead'){PG.root.visible=true;PG.root.scale.setScalar(PL.bigS)}   // undo the fight's hit-blink / side-view scale
   const tx=LANES[PL.lane];PL.x=damp(PL.x,tx,14,dt);PL.lean=damp(PL.lean,(tx-PL.x)*.35,10,dt);
   if(G.state==='run'||G.state==='intro')updateVertical(dt);
   else if(G.state==='dead'&&G.cause==='water'){PL.vy=Math.max(PL.vy-GRAV*dt,-6);PL.y=Math.max(SEA_Y-2.4,PL.y+PL.vy*dt);if(PL.y<SEA_Y-.8)PG.root.visible=false}
@@ -2003,11 +2228,12 @@ function updatePlayer(dt){const t=G.t,B=PG.body,bossFly=bossFlying()||(G.cause==
   if(G.state==='title')PG.root.rotation.y=damp(PG.root.rotation.y,Math.sin(t*.4)*.25,3,dt);
   else if(G.state==='intro')PG.root.rotation.y=lerp(0,Math.PI,smooth(0,1,G.introT/1.1));
   else PG.root.rotation.y=Math.PI+PL.lean*-.5}
-function collide(){const ph=PL.slideT>0?.5:1.05,hw=.3,safe=PL.fly>0||PL.invT>0||COIN;   // coin mode: obstacles left over from switching mid-run can't hurt
+function collide(){const ph=(PL.slideT>0?.5:1.05)*PL.bigS,hw=.3*PL.bigS,safe=PL.fly>0||PL.invT>0||COIN;if(monCollide())return;   // coin mode: obstacles left over from switching mid-run can't hurt
   if(!safe)for(const o of obstacles){if(!o.box)continue;const z=dist-o.s-(o.box.oz||0);if(Math.abs(z)>o.box.d/2+.35)continue;if(Math.abs(PL.x-o.x)>o.box.w/2+hw)continue;
-    if(PL.y+ph>o.box.y0+.04&&PL.y<o.box.y1){if(PL.slideT>0&&G.coins>=SMASH_COST&&o.box.d<4){smash(o,z);continue}crash('hit');return}}
+    if(PL.y+ph>o.box.y0+.04&&PL.y<o.box.y1){if(PL.big>0){if(o.box.d<4)freeSmash(o,z);else if(!PL.air){PL.vy=JUMP_V;PL.air=true}continue}   // big penguin: smashes small things, hops onto platforms
+      if(PL.slideT>0&&G.coins>=SMASH_COST&&o.box.d<4){smash(o,z);continue}if(PL.shield>0){popShield();if(o.box.d<4)freeSmash(o,z);continue}crash('hit');return}}
   for(const c of coins){if(c.got)continue;const z=dist-c.s;
-    const near=PL.fly>0?Math.abs(z)<1.4&&Math.abs(PL.x-c.x)<4.6:Math.abs(z)<.7&&Math.abs(PL.x-c.x)<.75&&Math.abs(PL.y+.55-c.y)<.85;   // golden flight pulls in coins from every lane
+    const near=PL.fly>0||PL.mag>0?Math.abs(z)<1.4&&Math.abs(PL.x-c.x)<4.6:Math.abs(z)<.7&&Math.abs(PL.x-c.x)<.75&&Math.abs(PL.y+.55-c.y)<.85;   // golden flight pulls in coins from every lane
     if(near){c.got=true;G.coins++;if(G.t-coinT<.6)coinCombo++;else coinCombo=0;if(coinCombo===10)cheer('combo',null,0);coinT=G.t;sfx('coin');emit(sparks,c.x,c.y,z,9,2.4,2.5,.55,1.6)}}
   for(const it of items){if(it.got)continue;const z=dist-it.s;if(Math.abs(z)<1&&Math.abs(PL.x-it.x)<1&&Math.abs(PL.y+.5-it.y)<1.4){it.got=true;emit(sparks,it.x,it.y,z,22,3,3,.7,2);
       if(it.type==='boost'){PL.boost=BOOST_T;sfx('boost');cheer('boost');hint('⚡ 加速冲刺！',1.6)}else{PL.fly=FLY_T;PL.invT=0;PL.slideT=0;sfx('fly');cheer('fly');VO.wings=true;hint('✦ 无敌飞行！',1.6)}}}}
@@ -2024,7 +2250,7 @@ function updateCoins(){for(let i=coins.length-1;i>=0;i--)if(dist-coins[i].s>BEHI
   for(const c of coins){if(c.got)continue;const z=dist-c.s;if(z<-260)continue;_q.setFromAxisAngle(_v.set(0,1,0),G.t*3.2+c.ph);_m.compose(_v.set(c.x,c.y+Math.sin(G.t*3+c.ph)*.06,z),_q,_s.set(1,1,1));coinIM.setMatrixAt(n++,_m)}
   coinIM.count=n;coinIM.instanceMatrix.needsUpdate=true}
 function updateObstacles(){for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];const z=dist-o.s;if(z>BEHIND+(o.box?o.box.d/2:4)){o.g.visible=false;pools[o.type].push(o.g);obstacles.splice(i,1);continue}o.g.position.z=z}
-  for(const a of [holes,plats,kickers])for(let i=a.length-1;i>=0;i--)if(dist-a[i].s1>BEHIND+6)a.splice(i,1);
+  for(const a of [holes,plats,kickers,pits,roofs,rains])for(let i=a.length-1;i>=0;i--)if(dist-a[i].s1>BEHIND+6)a.splice(i,1);
   // feed the nearest holes to the deck/rail shaders (as world-z ranges)
   for(let i=0;i<4;i++){const h=holes[i];if(h)GAPS.value[i].set(dist-h.s0,dist-h.s1);else GAPS.value[i].set(-1e5,-1e5)}}
 function updateCurve(dt,scroll){if(G.state==='title'){CRV.k=damp(CRV.k,0,1,dt);BEND.value=CRV.k*.5;return}
@@ -2049,7 +2275,7 @@ function updateCamera(dt){const t=G.t;
   if(Math.abs(camera.fov-fov)>.05){camera.fov=damp(camera.fov,fov,4,dt);camera.updateProjectionMatrix()}}
 let envT=0;const _c1=new THREE.Color();
 function updateAtmosphere(dt){const e=elevAt(dist),head=CRV.head+BOSS.cam*.7;   // in the side view the sun swings round to sit behind the dragon
-  samplePalette(e,amAt(dist));const ch=Math.cos(-head),sh=Math.sin(-head);
+  samplePalette(e,amAt(dist));rainGrade();const ch=Math.cos(-head),sh=Math.sin(-head);
   azNow.set(SUN_AZ.x*ch-SUN_AZ.y*sh,SUN_AZ.x*sh+SUN_AZ.y*ch);sunVec(e,sunDir);far.rotation.y=head;SKY.uHead.value=head;
   SKY.uSunDir.value.copy(sunDir);SKY.uZen.value.copy(PAL.zen);SKY.uHor.value.copy(PAL.hor);SKY.uGnd.value.copy(PAL.gnd);SKY.uSun.value.copy(PAL.sun);SKY.uCT.value.copy(PAL.ct);SKY.uCS.value.copy(PAL.cs);
   SKY.uNight.value=PAL.night;SKY.uTime.value=G.t;SKY.uCloud.value.set(G.t*.004,-dist*.0006-G.t*.002);
@@ -2075,11 +2301,12 @@ function updateWorld(dt,scroll){
 const timeScale=()=>G.state==='title'?1:SUPER||COIN?SUPER_TS:EASY?EASY_TS:1;let bossCls=false;
 function step(dt){G.t+=dt;let scroll=0;
   if(G.state==='intro'){G.introT+=dt;G.speed=lerp(0,speedAt(0),smooth(.3,1.1,G.introT));if(G.introT>=1.1)G.state='run'}
-  else if(G.state==='run'){const target=BOSS.phase!=='none'?13:speedAt(dist)*(PL.boost>0?1.5:1);G.speed=damp(G.speed,target,PL.boost>0?3:2,dt)}
+  else if(G.state==='run'){if(PL.stuck>0)G.speed=clamp((PL.pitS-dist)*5,0,G.speed);   // slide to the middle of the pit and stop
+    else{const target=BOSS.phase!=='none'?13:speedAt(dist)*(PL.boost>0?1.5:1)*(PL.soaked?.8:1);G.speed=damp(G.speed,target,PL.boost>0?3:2,dt)}}
   else if(G.state==='dead'){G.deadT+=dt;G.speed=damp(G.speed,0,G.cause==='water'?7:4,dt);if(G.deadT>1.2&&$('over').classList.contains('hide')){$('over').classList.remove('hide');$('hud').classList.remove('on');document.body.classList.remove('running')}}
   if(G.state!=='paused'){
     if(G.state==='intro'||G.state==='run'||G.state==='dead'){scroll=G.speed;dist+=scroll*dt;if(G.state!=='dead'&&BOSS.phase==='none')spawnAhead()}
-    updateBoss(dt);updateMap(dt);updateCurve(dt,scroll);updatePlayer(dt);if(G.state==='run'&&!bossFlying())collide();updatePowerups(dt);
+    updateBoss(dt);updateMap(dt);updateCurve(dt,scroll);updatePlayer(dt);if(G.state==='run'&&!bossFlying())collide();updatePowerups(dt);updateEvents(dt,scroll);
     updateObstacles();updateCoins();updateWorld(dt,scroll);updateCamera(dt);updateAtmosphere(dt);
     for(const r of ribbons)updateRibbon(r,Math.min(dt,1/30),G.state==='title'?1.6:G.speed*.9+2,G.t);
     if(G.state==='run'||G.state==='intro')updateHUD()}
@@ -2107,7 +2334,7 @@ function frame(now){requestAnimationFrame(frame);const real=Math.min(.25,(now-la
 newBag();updateAtmosphere(0);bakeEnv(elevAt(0));updateWorld(0,0);updateCamera(1);showBest();
 requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame);$('loading').classList.add('hide');$('title').classList.remove('hide')});
 window.__G={G,PL,CRV,step,act,startRun,toTitle,get dist(){return dist},set dist(v){dist=v},obstacles,coins,holes,plats,kickers,dolphins,decor,spawnPod,SIGHT,SG,renderer,composer,placeRow,rowGap,rowPlat,rowKicker,clearObs,MAP,setMap,switchMap,fireworks,MET,VO,
-  set nextS(v){nextS=v},get nextS(){return nextS},BOSS,DRG,FB,FISH,KEY,items,addItem,addObs,buyFly,startBoss,crash,screenshot,openSettings,
+  set nextS(v){nextS=v},get nextS(){return nextS},rowMonster,rowPit,rowRain,mons,pits,rains,roofs,RAIN,addMon,BOSS,DRG,FB,FISH,KEY,items,addItem,addObs,buyFly,startBoss,crash,screenshot,openSettings,
   setMouseFire:v=>mouseFire=v,
   setQuality:k=>{store.set('quality',k);location.reload()}};
 
